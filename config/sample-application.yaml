@@ -1,0 +1,9 @@
+apiVersion: gitops.myorg/v1
+kind: Application
+metadata:
+  name: demo-app
+  namespace: default
+spec:
+  repoURL: https://github.com/Priyanshu-1729/gitops-test-repo
+  path: manifests
+  targetNamespace: default
