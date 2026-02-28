@@ -5,19 +5,17 @@ import (
 	"k8s.io/apimachinery/pkg/runtime"
 )
 
-// ApplicationSpec defines desired state
 type ApplicationSpec struct {
 	RepoURL         string `json:"repoURL"`
 	Path            string `json:"path"`
 	TargetNamespace string `json:"targetNamespace"`
 }
 
-// ApplicationStatus defines observed state
 type ApplicationStatus struct {
 	SyncStatus string `json:"syncStatus,omitempty"`
+	LastCommit string `json:"lastCommit,omitempty"`
 }
 
-// Application is the Schema for the applications API
 type Application struct {
 	metav1.TypeMeta   `json:",inline"`
 	metav1.ObjectMeta `json:"metadata,omitempty"`
@@ -26,17 +24,11 @@ type Application struct {
 	Status ApplicationStatus `json:"status,omitempty"`
 }
 
-// ApplicationList contains a list of Application
 type ApplicationList struct {
 	metav1.TypeMeta `json:",inline"`
 	metav1.ListMeta `json:"metadata,omitempty"`
 	Items           []Application `json:"items"`
 }
-
-/*
-DeepCopyObject implementations
-(these are normally code-generated)
-*/
 
 func (in *Application) DeepCopyObject() runtime.Object {
 	if in == nil {

@@ -33,5 +33,7 @@ spec:
               properties:
                 syncStatus:
                   type: string
+                lastCommit:
+                  type: string
       subresources:
         status: {}
